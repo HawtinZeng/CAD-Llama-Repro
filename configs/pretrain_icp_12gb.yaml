@@ -1,0 +1,28 @@
+# Stage 1: SPCC-Adaptive Pretraining (12 GB VRAM QLoRA preset, e.g. RTX 3060 12GB)
+model_name_or_path: "meta-llama/Meta-Llama-3-8B"
+train_file: "data_demo/icp_pretrain_contexts.jsonl"
+output_dir: "outputs/cad_llama_pretrained_12gb"
+
+# Memory-optimized context & optimization (~8.5-9.5 GB peak VRAM)
+max_seq_length: 1024
+learning_rate: 2.0e-5
+lr_scheduler_type: "linear"
+warmup_ratio: 0.03
+weight_decay: 0.01
+optim: "adamw_bnb_8bit"
+num_train_epochs: 1
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32
+bf16: true
+gradient_checkpointing: true
+use_flash_attention_2: true
+
+# 4-bit NF4 QLoRA
+use_qlora: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+logging_steps: 10
+save_steps: 500
+seed: 42
